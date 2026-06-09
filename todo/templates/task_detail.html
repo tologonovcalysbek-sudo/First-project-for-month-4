@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-sm max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold mb-2">{{ task.title }}</h1>
+    <div class="mb-4">
+        <span class="px-2.5 py-1 text-xs font-semibold rounded-full {% if task.completed %}bg-green-100 text-green-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">
+            {% if task.completed %}Выполнено{% else %}В процессе{% endif %}
+        </span>
+    </div>
+    
+    <div class="border-t border-b py-4 my-4 text-gray-700 whitespace-pre-wrap">
+        {% if task.description %}{{ task.description }}{% else %}<span class="text-gray-400 italic">Описание отсутствует</span>{% endif %}
+    </div>
+
+    <p class="text-xs text-gray-400 mb-6">Дата создания: {{ task.created_at }}</p>
+
+    <div class="flex justify-between">
+        <a href="{% url 'task_list' %}" class="text-gray-600 hover:underline">← Назад к списку</a>
+        <div class="space-x-3">
+            <a href="{% url 'task_edit' task.pk %}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm">Изменить</a>
+            <a href="{% url 'task_delete' task.pk %}" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm">Удалить</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

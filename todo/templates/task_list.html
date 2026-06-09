@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-sm">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">Мой список задач</h1>
+        <a href="{% url 'task_create' %}" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-semibold">+ Создать задачу</a>
+    </div>
+
+    {% if tasks %}
+        <div class="space-y-3">
+            {% for task in tasks %}
+                <div class="flex items-center justify-between p-4 border rounded-lg {% if task.completed %}bg-gray-50 border-gray-200{% else %}bg-white border-indigo-100{% endif %}">
+                    <div class="flex items-center space-x-3">
+                        <a href="{% url 'task_toggle' task.pk %}" class="text-xl">
+                            {% if task.completed %}
+                                <span class="text-green-500">✅</span>
+                            {% else %}
+                                <span class="text-gray-300 hover:text-indigo-500">⬜</span>
+                            {% endif %}
+                        </a>
+                        <div>
+                            <a href="{% url 'task_detail' task.pk %}" class="text-lg font-medium {% if task.completed %}line-through text-gray-400{% else %}text-gray-900 hover:text-indigo-600{% endif %}">
+                                {{ task.title }}
+                            </a>
+                            <p class="text-xs text-gray-400">Создано: {{ task.created_at|date:"d.m.Y H:i" }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-x-2">
+                        <a href="{% url 'task_edit' task.pk %}" class="text-sm text-blue-600 hover:underline">Редактировать</a>
+                        <a href="{% url 'task_delete' task.pk %}" class="text-sm text-red-600 hover:underline">Удалить</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-gray-500 text-center py-6">У вас пока нет задач. Самое время создать первую!</p>
+    {% endif %}
+</div>
+{% endblock %}
